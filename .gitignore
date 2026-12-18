@@ -1,0 +1,8 @@
+scratch/
+node_modules/
+.env
+.env.*
+/参考图/
+/给Astra的制作要求.md
+/动态路由塔防.md
+/题面来源与许可.txt

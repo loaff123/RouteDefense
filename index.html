@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#061325">
+  <meta name="description" content="汐域守护进程 · 三维动态路由塔防。隔离节点，维持连通，守住中枢。">
+  <link rel="icon" href="./assets/crest.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <title>网络安全攻防战 · 汐域</title>
+</head>
+<body>
+  <main id="terminal">
+    <canvas id="stage" aria-label="三维网络战场"></canvas>
+    <canvas id="labels" aria-hidden="true"></canvas>
+    <section id="home" hidden></section>
+    <section id="battle" hidden>
+      <header class="bar" id="top"></header>
+      <aside id="left"></aside>
+      <aside id="right"></aside>
+      <div id="signal" aria-live="polite"></div>
+      <div id="center"></div>
+      <div id="keys"></div>
+      <div id="legend"></div>
+      <div id="dock"></div>
+      <div id="caption"></div>
+      <div id="pointer"></div>
+      <div id="carried" aria-hidden="true"></div>
+      <div id="tip"></div>
+    </section>
+    <div id="modal" hidden></div>
+    <div id="boot"><img src="./assets/crest.svg" alt=""><strong>汐域</strong><p>正在接入守护进程…</p><i></i></div>
+  </main>
+  <script>
+    // 提示常见的直接双击网页或禁用图形加速情形，正常启动后不再覆盖战场。
+    (() => {
+      const boot = document.getElementById('boot');
+      function explain(text) {
+        if (boot.hidden || boot.dataset.help) return;
+        boot.dataset.help = '1';
+        boot.querySelector('p').textContent = text;
+        boot.querySelector('i').hidden = true;
+      }
+      if (location.protocol === 'file:') explain('请双击同目录的「启动塔防.cmd」，通过本机地址进入游戏。');
+      document.getElementById('stage').addEventListener('webglcontextcreationerror', () => {
+        explain('无法启动 WebGL 2。请在 Chrome 中启用图形加速，重启浏览器后再试。');
+      });
+      window.addEventListener('error', e => {
+        if (e.target?.id === 'client') explain('资源未能加载。请刷新重试，或检查 src、assets 和 vendor 目录是否完整。');
+      }, true);
+    })();
+  </script>
+  <script id="client" type="module" src="./src/main.mjs"></script>
+</body>
+</html>
