@@ -58,9 +58,3 @@ On itch.io, upload the ZIP as an HTML game and select in-browser play with click
 | `src/game.mjs`, `src/waves.mjs`, `src/catalog.mjs` | 60 Hz combat simulation, enemy behavior, waves and stats |
 | `src/scene.mjs`, `src/machines.mjs`, `src/terrain.mjs` | 3D rendering, units and terrain |
 | `src/main.mjs`, `src/director.mjs`, `src/audio.mjs` | Input, demos, frame export and Web Audio |
-
-## Credits
-
-Wendystar0628 wrote the [*Dynamic Routing Tower Defense* brief](https://github.com/Wendystar0628/AI-All-Round-Bench) (《动态路由塔防》). The game simulates a fictional board, builds its 3D models in code and synthesizes sound in the browser.
-
-The project uses Three.js r180. See the [third-party notices](THIRD_PARTY_NOTICES.txt) and [Three.js license](vendor/THREE-LICENSE.txt).

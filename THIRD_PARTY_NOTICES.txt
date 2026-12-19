@@ -2,9 +2,7 @@ Route Defense · 汐域 — Third-party notices
 
 Three.js r180 is distributed under the MIT license. See vendor/THREE-LICENSE.txt.
 
-The design prompt 动态路由塔防 is credited to Wendystar0628 / AI-All-Round-Bench.
-https://github.com/Wendystar0628/AI-All-Round-Bench
-The following license applies to that prompt, not to the original game as a whole.
+Design brief
 
 MIT License
 

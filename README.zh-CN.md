@@ -56,9 +56,3 @@ tar.exe -a -c -f "$out.zip" -C $out index.html style.css assets src vendor THIRD
 | `src/game.mjs`、`src/waves.mjs`、`src/catalog.mjs` | 60 Hz 战斗模拟、敌人行为、波次和数值 |
 | `src/scene.mjs`、`src/machines.mjs`、`src/terrain.mjs` | 三维渲染、单位与战场 |
 | `src/main.mjs`、`src/director.mjs`、`src/audio.mjs` | 输入、演示、逐帧导出与 Web Audio |
-
-## 制作与来源
-
-三维造型由代码构建，声音在浏览器中合成。游戏只模拟虚构棋盘上的攻防。
-
-[《动态路由塔防》](https://github.com/Wendystar0628/AI-All-Round-Bench)出自 Wendystar0628 的题集。使用 Three.js r180。相关许可见 [第三方声明](THIRD_PARTY_NOTICES.txt) 和 [Three.js 许可](vendor/THREE-LICENSE.txt)。
