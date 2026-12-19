@@ -2,7 +2,8 @@ import {Game,STEP,HZ} from './game.mjs';
 import {MAPS,clamp,dist2,place,point} from './net.mjs';
 import {keys,CARDS,ITEMS,TOWERS,inCone} from './catalog.mjs';
 import {Theater} from './scene.mjs';
-import {manualAction} from './manual.mjs';
+import {manualAction,manualHTML} from './manual.mjs';
+import {markup,languageButton,switchLanguage} from './locale.mjs';
 import {report,saveRecord} from './report.mjs';
 import {nextHint} from './opening.mjs';
 import {Sound} from './audio.mjs';
@@ -80,7 +81,18 @@ class App{
         '<p>精细模式保留多重采样抗锯齿。高分辨率下卡顿时，可降低渲染分辨率。</p>';
     }
     if(name==='result')body=report(this);
-    $('modal').hidden=false;$('modal').innerHTML='<div class="dialog '+name+'">'+body+'</div>';paint('tip','');
+    $('modal').hidden=false;$('modal').innerHTML=languageButton()+'<div class="dialog '+name+'">'+markup(body)+'</div>';paint('tip','');
+  }
+  changeLanguage(){
+    const scroll=['.dialog','.page','.rail'].map(sel=>[sel,document.querySelector(sel)?.scrollTop]);
+    switchLanguage();
+    if(this.mode==='home')paint('home',homePage(this));
+    else this.render(true);
+    if(this.modal){
+      this.open(this.modal,this.modal==='manual'?manualHTML(this):'');
+      for(const [sel,y] of scroll)if(y)document.querySelector(sel).scrollTop=y;
+    }
+    paint('tip','');
   }
   close(){this.modal=null;$('modal').hidden=true;$('modal').innerHTML='';this.last=performance.now();this.dirty=true}
   cancel(){
@@ -151,6 +163,7 @@ class App{
   action(action){
     const [a,param]=action.split(':'),g=this.game,u=this.ui;
     if(this.exporting||g?.over&&!this.modal&&!this.overShown)return;
+    if(a==='language'){this.changeLanguage();return}
     if(this.demo&&!['exitDemo','pause','speed','sound','mute','close','manual','tab','unit','trialMap','trialReset','trial','reset','compact','quality'].includes(a))return;
     this.dirty=true;
     if(a!=='mute')this.audio.cue(['play','demos','demo','manual','sound','menu','settings'].includes(a)?'open':['cancel','close','exitDemo'].includes(a)?'cancel':'tap');
@@ -261,6 +274,7 @@ class App{
   }
   key(e){
     if(this.exporting||e.repeat||e.altKey||e.ctrlKey||e.metaKey||this.game?.over&&!this.modal)return;
+    if(e.target.matches?.('.langSwitch:focus-visible')&&['Enter','Space'].includes(e.code))return;
     const code=e.code;
     if(code==='Escape'){
       if(this.modal&&this.modal!=='result'){this.close();return}

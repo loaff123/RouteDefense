@@ -212,9 +212,10 @@ button:focus-visible{outline:2rem solid var(--aqua)}
 .dialog .stretch{height:50rem}
 .dialog .row{display:flex;gap:10rem}
 .dialog .row>*{flex:1}
-.settings{display:flex;align-items:center;gap:12rem;margin:13rem 0;font-size:15rem;min-height:35rem}
-.settings input{accent-color:var(--aqua);flex:1;min-width:0}
-.settings b{width:54rem;text-align:right;font-family:var(--mono)}
+label.settings{display:flex;align-items:center;gap:12rem;margin:13rem 0;font-size:15rem;min-height:35rem}
+label.settings input{accent-color:var(--aqua);flex:1;min-width:0}
+label.settings b{width:54rem;text-align:right;font-family:var(--mono)}
+.dialog:is(.settings,.sound) .subTitle{margin-top:16rem}
 
 /* 指挥中枢 */
 #home{--side:max(52rem,4vw);background:linear-gradient(0deg,#030d20dd,transparent 18%,transparent 80%,#030d1d9c)}
@@ -469,3 +470,58 @@ button:focus-visible{outline:2rem solid var(--aqua)}
 .dispatch.folded .panelTitle{margin-bottom:0}
 .btn.launch{transition:transform .14s,box-shadow .14s}
 
+
+/* Language controls stay available during play, replays and dialogs. */
+.langSwitch{color:var(--aqua);border-color:#48b7b197;min-width:82rem;pointer-events:auto;letter-spacing:0}
+#terminal:has(#modal:not([hidden])) :is(#home,#top) .langSwitch{visibility:hidden}
+#tip:empty,#carried:empty{display:none}
+#modal>.langSwitch{position:absolute;right:24rem;top:18rem;background:#0c2037;z-index:1}
+html[lang="en"]{--sans:"Segoe UI",Arial,sans-serif}
+:lang(en) .homeContent h1{font-family:"Arial Black","Segoe UI",sans-serif;font-size:97rem;letter-spacing:1rem;line-height:1.06}
+:lang(en) .homeContent h1 em{grid-column:span 2}
+:lang(en) .homeBrand span{letter-spacing:2rem}
+:lang(en) .homeContent>p{font-size:18rem}
+:lang(en) .zoneName strong{font-size:23rem;letter-spacing:.1rem}
+:lang(en) .sectorInfo{font-size:16rem}
+.bar{gap:20rem}
+.meter{padding:0 23rem}
+.meterBar{left:23rem;right:23rem}
+.bar .nav{gap:8rem}
+:lang(en) .card strong{font-size:16rem;letter-spacing:.1rem}
+:lang(en) .cardBase{font-size:12.8rem;gap:6rem}
+:lang(en) .cardBase .cost{gap:5rem}
+:lang(en) .cardBase .cost span{font-size:13rem;gap:2rem}
+:lang(en) .cardBase .cost svg{width:15rem}
+:lang(en) .foes span{font-size:12.5rem;letter-spacing:-.2rem}
+:lang(en) .foes .portrait{width:23rem;height:23rem}
+:lang(en) .foes b{font-size:12rem}
+:lang(en) .forecast .subTitle{gap:3rem;font-size:13rem}
+:lang(en) .forecast .subTitle>span:last-child{white-space:nowrap}
+:lang(en) .subtitle{font-size:17rem;letter-spacing:0}
+:lang(en) .upgrade small{padding-left:0;margin-top:10rem}
+:lang(en) .upgrade b{font-size:14rem;min-height:32rem}
+:lang(en) .upgrade .cost{gap:2rem}
+:lang(en) .upgrade .cost span{gap:3rem}
+:lang(en) .upgrade .cost svg{width:16rem}
+:lang(en) #signal>.signal{white-space:normal;font-size:14rem}
+:lang(en) .triggers .btn{padding:0 10rem}
+:lang(en) .facts>div{gap:6rem}
+:lang(en) .detail .facts b{text-align:right}
+:lang(en) .controls .facts b{font-family:var(--sans)}
+:lang(en) .rail button{gap:8rem}
+:lang(en) #legend,:lang(en) #keys{font-size:13rem}
+:lang(en) .tipLine,:lang(en) .detail p{line-height:1.5}
+@media (max-aspect-ratio:1/1){
+  html:has(#home:not([hidden])):has(#modal[hidden]){font-size:min(calc(100vw / 708),calc(100vh / 928))!important}
+  .homeWrap{width:100%}
+  .homeContent{left:50%;transform:translateX(-50%);animation:none}
+  .homeShade{background:linear-gradient(180deg,#031022cc,transparent 20%,#03102255 40%,#041125e6 74%,#041125e6)}
+  .homeBrand span,.homeFoot span:last-child{display:none}
+  .homeFoot{justify-content:center}
+  .homeHead{--side:3vw}
+  .homeHead .langSwitch,#modal>.langSwitch{min-width:58px;height:26px;font-size:12px}
+  .homeHead{height:max(42px,80rem)}
+  .homeHead .online{display:none}
+  .bar .langSwitch{font-size:clamp(9px,2.25vw,12px);height:clamp(14px,4.5vw,24px);min-width:clamp(35px,11vw,55px);padding:0 .3em}
+  .bar .nav{gap:6rem}
+}

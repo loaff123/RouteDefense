@@ -1,6 +1,7 @@
 import {MAPS} from './net.mjs';
 import {FOES} from './catalog.mjs';
 import {icon,crest,button,img,fmt} from './icons.mjs';
+import {chinese,languageButton} from './locale.mjs';
 
 const emblems=[
  '<path d="M7 48V23l15-8 11 7v28m-26-27 13 7 13-8M20 30v25m4-41V8l12-6 18 10v28l-9 6V20L24 9M45 20l9-8M12 30v12m15-12v12m3-28 10 6m-6 1 6 4m-6 2 6 4m-6 2 6 4M4 50l15 8 21-11"/>',
@@ -20,6 +21,7 @@ export function homePage(a){
       <div class="homeBrand">${crest}<b>汐域</b><span>守护进程</span></div>
       <div class="nav">
         <span class="online"><i></i>系统在线</span>
+        ${languageButton()}
         ${button('book','manual','作战手册','headHelp')}
         ${button(a.audio.muted?'mute':'volume','sound','','square','声音设置  M')}
         ${button('options','settings','','square','终端设置')}
@@ -29,13 +31,13 @@ export function homePage(a){
     <div class="homeWrap">
       <div class="homeContent">
         <div class="eyebrow"><i></i> 汐域防卫系统 <span> / </span> 动态路由塔防</div>
-        <h1><span>网络安全</span><em>攻防战</em><small>ROUTE<br>DEFENSE</small></h1>
+        <h1>${chinese?'<span>网络安全</span><em>攻防战</em><small>ROUTE<br>DEFENSE</small>':'<span>ROUTE</span><em>DEFENSE</em>'}</h1>
         <p>蛰影已潜入汐域。调度防线，守住数据中枢。</p>
         <div class="zoneTitle"><b>选择战区</b><i></i><span>SECTORS　/　03</span></div>
         <div class="zones">
           ${MAPS.map(m=>`<button class="zone ${a.sector===m.index?'chosen':''}" data-act="sector:${m.index}" style="--sector:${m.accent}" aria-label="${m.title}" aria-pressed="${m.index===a.sector}">
               ${emblem(m.index)}
-              <div class="zoneName"><small>S${m.code} / ${m.en}</small><strong>${m.title}</strong></div>
+              <div class="zoneName"><small>S${m.code} / ${chinese?m.en:'SECTOR'}</small><strong>${m.title}</strong></div>
               <div class="zoneMeta"><b>${m.short}</b><span>${m.waves} 波</span></div>
               <div class="choice">${icon(a.sector===m.index?'tick':a.records[m.index]?.win?'shield':'arrow')}</div>
             </button>`).join('')}

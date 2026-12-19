@@ -1,4 +1,5 @@
 import {opening} from './opening.mjs';
+import {chinese,languageButton,markup} from './locale.mjs';
 import {colors,place,dist2,point,roadChanged} from './net.mjs';
 import {keys,CARDS,TOWERS,ITEMS,FOES,specLines,NODE_GAP,fits,inCone} from './catalog.mjs';
 import {hidden,coverage,attackPower} from './game.mjs';
@@ -30,8 +31,9 @@ function reconcile(el,src){
   }
 }
 export function paint(id,html){
-  const e=$(id);if(e.lastSource===html)return;
-  e.lastSource=html;
+  const e=$(id);if(e.lastSource===html&&e.lastChinese===chinese)return;
+  e.lastSource=html;e.lastChinese=chinese;
+  html=markup(html);
   if(!e.hasChildNodes()||!html){e.innerHTML=html;return}
   patch.innerHTML=html;reconcile(e,patch.content);
 }
@@ -45,6 +47,7 @@ function top(g,a){
       <div class="meter wave">${icon('pulse')}波次 <b id="wave">${fmt(g.wave)}<em> / ${g.map.waves}</em></b></div>
     </div>
     <div class="nav">
+      ${a.exporting?'':languageButton()}
       ${button('aim','reset','','square','视角复位  F')}
       ${button('book','manual','','square','作战手册  H')}
       ${button(a.audio.muted?'mute':'volume','sound','','square','音量与静音  M')}

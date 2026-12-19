@@ -1,17 +1,17 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#061325">
-  <meta name="description" content="汐域守护进程 · 三维动态路由塔防。隔离节点，维持连通，守住中枢。">
+  <meta name="description" content="Close gates, reroute threats and defend the cores in three 3D tower defense sectors.">
   <link rel="icon" href="./assets/crest.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./style.css">
-  <title>网络安全攻防战 · 汐域</title>
+  <title>Route Defense · Xiyu</title>
 </head>
 <body>
   <main id="terminal">
-    <canvas id="stage" aria-label="三维网络战场"></canvas>
+    <canvas id="stage" aria-label="3D network battlefield"></canvas>
     <canvas id="labels" aria-hidden="true"></canvas>
     <section id="home" hidden></section>
     <section id="battle" hidden>
@@ -29,24 +29,33 @@
       <div id="tip"></div>
     </section>
     <div id="modal" hidden></div>
-    <div id="boot"><img src="./assets/crest.svg" alt=""><strong>汐域</strong><p>正在接入守护进程…</p><i></i></div>
+    <div id="boot"><img src="./assets/crest.svg" alt=""><strong>XIYU</strong><p>Starting Route Defense…</p><i></i></div>
   </main>
   <script>
     // 提示常见的直接双击网页或禁用图形加速情形，正常启动后不再覆盖战场。
     (() => {
       const boot = document.getElementById('boot');
+      const zh = ['zh','zh-CN'].includes(new URL(location.href).searchParams.get('lang'));
+      if(zh){
+        document.documentElement.lang='zh-CN';
+        document.title='网络安全攻防战 · 汐域';
+        document.querySelector('meta[name="description"]').content='汐域守护进程 · 三维动态路由塔防。隔离节点，维持连通，守住中枢。';
+        document.getElementById('stage').ariaLabel='三维网络战场';
+        boot.querySelector('strong').textContent='汐域';
+        boot.querySelector('p').textContent='正在接入守护进程…';
+      }
       function explain(text) {
         if (boot.hidden || boot.dataset.help) return;
         boot.dataset.help = '1';
         boot.querySelector('p').textContent = text;
         boot.querySelector('i').hidden = true;
       }
-      if (location.protocol === 'file:') explain('请双击同目录的「启动塔防.cmd」，通过本机地址进入游戏。');
+      if (location.protocol === 'file:') explain(zh?'请双击同目录的「启动塔防.cmd」，通过本机地址进入游戏。':'Run node server.mjs in the game folder and open the local address.');
       document.getElementById('stage').addEventListener('webglcontextcreationerror', () => {
-        explain('无法启动 WebGL 2。请在 Chrome 中启用图形加速，重启浏览器后再试。');
+        explain(zh?'无法启动 WebGL 2。请在 Chrome 中启用图形加速，重启浏览器后再试。':'WebGL 2 is unavailable. Enable graphics acceleration in Chrome, then restart your browser.');
       });
       window.addEventListener('error', e => {
-        if (e.target?.id === 'client') explain('资源未能加载。请刷新重试，或检查 src、assets 和 vendor 目录是否完整。');
+        if (e.target?.id === 'client') explain(zh?'资源未能加载。请刷新重试，或检查 src、assets 和 vendor 目录是否完整。':'Game files could not load. Refresh the page or check the src, assets and vendor folders.');
       }, true);
     })();
   </script>

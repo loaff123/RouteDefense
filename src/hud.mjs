@@ -2,6 +2,7 @@ import {colors,key,clamp,dist2,point,tileOf,place} from './net.mjs';
 import {deckY} from './terrain.mjs';
 import {hidden} from './game.mjs';
 import {fits,CARDS} from './catalog.mjs';
+import {chinese,display} from './locale.mjs';
 
 const navy='rgba(4,15,31,.94)',pale='#e7f5ff',green='#52fdd1',red='#ff6873',mint='#6dfff0',amber='#ffce66';
 const sq=(p,x,y)=>(p.x-x)**2+(p.y-y)**2;
@@ -57,6 +58,7 @@ export class Overlay{
     return !this.bounds.some(b=>Math.abs(x-b.x)<(w+b.w)*.5&&Math.abs(y-b.y)<(h+b.h)*.5);
   }
   pill(msg,p,color,opt={}){
+    msg=display(msg);
     const c=this.ctx,s=this.view.ui,size=(opt.size||13)*s;
     c.font='650 '+size+'px '+font;
     const h=size+8*s,w=c.measureText(msg).width+16*s;
@@ -90,7 +92,7 @@ export class Overlay{
     }
     const size=14*s,h=25*s;
     c.font='bold '+size+'px '+font;
-    const name=compact?'':t.name;
+    const name=compact?'':display(t.name);
     const w=compact?25*s:c.measureText(name).width+41*s;
     if(!compact&&v.zoom<1.28){
       const shift=clamp(x,265*s+w/2,v.width-296*s-w/2);
@@ -161,7 +163,7 @@ export class Overlay{
       }
       if(o.crypto>0){label='加密';tint='#ff87f3'}
       else if(o.temp){label='应急 '+Math.ceil(o.ttl)+'s';tint=amber}
-      else if(o.node){label='隔离';tint='#ff9c7b'}
+      else if(o.node){label=chinese?'隔离':'Isolated';tint='#ff9c7b'}
       else if(active&&o.shield>0){label='盾 '+Math.ceil(o.shield);tint='#6ee9ff'}
       else if(o.s.cap&&o.blocks.some(e=>!e.dead&&e.block===o)){
         const n=o.blocks.reduce((n,e)=>n+(e.block===o&&!e.dead?e.d.load:0),0);

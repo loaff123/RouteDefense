@@ -2,25 +2,25 @@
 
 **English** · [简体中文](README.zh-CN.md)
 
-**[Play free on itch.io](https://roguevariable.itch.io/route-defense)**　·　[Player guide (in Chinese)](游玩说明.md)
+**[Play on GitHub Pages](https://loaff123.github.io/RouteDefense/)** · [中文版](https://loaff123.github.io/RouteDefense/?lang=zh) · [Play free on itch.io](https://roguevariable.itch.io/route-defense) · [Player guide (in Chinese)](游玩说明.md)
 
 Close a gate to send traffic through your firing line. Some enemies will take the detour. Others will tear the gate down.
 
-Route Defense is a single-player 3D tower defense game for desktop browsers. **The game UI is in Simplified Chinese.** The walkthrough below includes the labels you’ll see on screen.
+Route Defense is a single-player 3D tower defense game for desktop browsers. It opens in English. Select **中文** or **English** at the top to switch languages without restarting a battle.
 
 ![Wave 16 in the Air Gap](docs/battle.png)
 
-Open [itch.io](https://roguevariable.itch.io/route-defense) and click **Run game**. Use a desktop browser with WebGL 2, a mouse and a keyboard. Chrome is recommended.
+Open [the game](https://loaff123.github.io/RouteDefense/?lang=en) directly or click **Run game** on [itch.io](https://roguevariable.itch.io/route-defense). Use a desktop browser with WebGL 2, a mouse and a keyboard. Chrome is recommended.
 
 ## Try closing one gate
 
-1. Select **分段内网** (Segmented Intranet), then **接入战场** (Enter battle). Click **标出建议位置** to highlight suggested placements.
-2. Drag a **网闸** (gate) to **E6** on the western boundary. The solid line shows the current route and the dashed line shows the proposed detour. At one tile per second, the estimate from entrance A to the core rises from **15 to 23 seconds**. Press **Enter** to confirm.
-3. Place an **拦截器** (interceptor) at **D4** facing northeast. Put a **沙箱** (sandbox) at **F4** and another at **L4**. Click **开始波次** to start the wave.
+1. Select **Intranet**, then **Enter battle**. Click **Show placements** to highlight suggested positions.
+2. Drag a **Gate** to **E6** at West Edge. The solid line shows the current route and the dashed line shows the proposed detour. At one tile per second, the estimate from entrance A to the core rises from **15 to 23 seconds**. Press **Enter** to confirm.
+3. Place an **Interceptor** at **D4** facing northeast. Put a **Sandbox** at **F4** and another at **L4**. Click **Start wave**.
 
 How much firepower is eight extra seconds worth? When the gate falls, enemies already on the move can reroute. Every entrance and every ground unit must always have a path to the core.
 
-All three maps are open from the start. Across 45 waves, you face 万傀, 蜃楼 and 蛰影 in turn. Spend computing power and intel on six defenses and three emergency items. The three demos on the home screen run on the same combat system as the game.
+All three maps are open from the start. Across 45 waves, you face Swarm, Mirage and Shade in turn. Spend CPU and intel on six defenses and three emergency items. The three demos on the home screen run on the same combat system as the game.
 
 ## Controls
 

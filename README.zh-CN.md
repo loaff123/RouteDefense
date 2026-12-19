@@ -2,9 +2,9 @@
 
 [English](README.md) · **简体中文**
 
-**[在 itch.io 免费游玩](https://roguevariable.itch.io/route-defense)**　·　[中文操作手册](游玩说明.md)
+**[在 GitHub Pages 用中文游玩](https://loaff123.github.io/RouteDefense/?lang=zh)** · [英文版](https://loaff123.github.io/RouteDefense/) · [在 itch.io 免费游玩](https://roguevariable.itch.io/route-defense) · [中文操作手册](游玩说明.md)
 
-关上一扇网闸，让敌人绕进你的火力网。有些敌人会绕行，有些会直接把网闸打穿。这是一款桌面浏览器单人三维塔防游戏，界面为简体中文。
+关上一扇网闸，让敌人绕进你的火力网。有些敌人会绕行，有些会直接把网闸打穿。这是一款桌面浏览器单人三维塔防游戏。默认界面为英文，点击上方的「中文」或「English」即可切换语言，当前战局会保留。
 
 ![气隙深层第 16 波，蛰影锁死运维环](docs/battle.png)
 
