@@ -59,6 +59,6 @@ tar.exe -a -c -f "$out.zip" -C $out index.html style.css assets src vendor THIRD
 
 ## 制作与来源
 
-本作使用 OpenAI Codex 制作。三维造型由代码构建，声音在浏览器中合成。游戏只模拟虚构棋盘上的攻防，无需 AI 服务。
+三维造型由代码构建，声音在浏览器中合成。游戏只模拟虚构棋盘上的攻防。
 
-设计题目《动态路由塔防》来自 Wendystar0628 的 AI-All-Round-Bench。使用 Three.js r180。相关许可见 [第三方声明](THIRD_PARTY_NOTICES.txt) 和 [Three.js 许可](vendor/THREE-LICENSE.txt)。
+[《动态路由塔防》](https://github.com/Wendystar0628/AI-All-Round-Bench)出自 Wendystar0628 的题集。使用 Three.js r180。相关许可见 [第三方声明](THIRD_PARTY_NOTICES.txt) 和 [Three.js 许可](vendor/THREE-LICENSE.txt)。

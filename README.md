@@ -61,6 +61,6 @@ On itch.io, upload the ZIP as an HTML game and select in-browser play with click
 
 ## Credits
 
-Created with OpenAI Codex from the *Dynamic Routing Tower Defense* brief (《动态路由塔防》) in Wendystar0628’s AI-All-Round-Bench. The game simulates a fictional board, builds its 3D models in code and synthesizes sound in the browser. It runs without an AI service.
+Wendystar0628 wrote the [*Dynamic Routing Tower Defense* brief](https://github.com/Wendystar0628/AI-All-Round-Bench) (《动态路由塔防》). The game simulates a fictional board, builds its 3D models in code and synthesizes sound in the browser.
 
 The project uses Three.js r180. See the [third-party notices](THIRD_PARTY_NOTICES.txt) and [Three.js license](vendor/THREE-LICENSE.txt).
